@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
+const vm = require('node:vm')
+const { generateFirstEvaluationQuestion } = require('../lib/firstEvaluationGenerators.ts')
 
 const onboarding = fs.readFileSync('components/GameOnboarding.tsx', 'utf8')
 const briefing = fs.readFileSync('components/MissionBriefing.tsx', 'utf8')
@@ -17,6 +19,14 @@ assert.ok(onboarding.includes("router.replace('/world')"), 'Completed onboarding
 assert.ok(briefing.includes("'/mission?onboarding=1'"), 'Briefing drops onboarding state')
 assert.ok(briefing.includes("allowIncompleteOnboarding: 'onboarding-query'"), 'Direct briefing route can bypass onboarding')
 assert.ok(mission.includes("'/onboarding?step=reward'"), 'Mission does not return to NOVA')
+const initialSeed = mission.match(/const \[seed, setSeed\] = useState\(\(\) => ([^\r\n]+)\)/)?.[1]
+assert.ok(initialSeed, 'Mission does not expose its initial seed')
+const calibrationSkill = { id: 'M01S01', name: 'Números naturales', generator_key: 'natural_place_value' }
+const epochMilliseconds = Date.UTC(2026, 10, 29, 12)
+const seed = vm.runInNewContext(initialSeed, { Date: { now: () => epochMilliseconds } })
+const firstQuestion = generateFirstEvaluationQuestion(calibrationSkill, 1, seed)
+assert.ok(Number.isInteger(firstQuestion.seed) && firstQuestion.seed >= 0 && firstQuestion.seed <= 0xffffffff,
+  'The first calibration question must submit an unsigned 32-bit seed')
 assert.ok(shell.includes("onboardingCompleted: avatar.onboarding_completed === true"), 'Account state is not loaded')
 assert.ok(shell.includes("typeof avatar.onboarding_started_at === 'string'"), 'Onboarding query exception is not bound to avatar selection')
 assert.ok(shell.includes('endedAt >= onboardingStartedAt'), 'Calibration completion is not derived from a post-avatar mission')
