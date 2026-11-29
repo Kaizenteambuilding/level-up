@@ -38,6 +38,8 @@ const audits = [
   'scripts/audit-geography-course-depth.cjs',
   'scripts/audit-geography-semantic-antirepeat.cjs',
   'scripts/audit-session-antirepeat.cjs',
+  'scripts/audit-antirepeat-real-regressions.cjs',
+  'scripts/audit-spanish-reading-depth.cjs',
   'scripts/audit-history-course-depth.cjs',
   'audit:knowledge-generators',
   'audit:multi-subject-diversity',
