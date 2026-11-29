@@ -4,7 +4,7 @@ const bank=fs.readFileSync('lib/historyAncientQuestionGenerators.ts','utf8')
 const router=fs.readFileSync('lib/curriculumQuestionGenerator.ts','utf8')
 const session=fs.readFileSync('components/HistoryAncientSession.tsx','utf8')
 for(const id of ['G04S01','G04S02','G04S03','G04S04','G05S01','G05S02','G05S03','G05S04','G06S01','G06S02','G06S03','G06S04']){
- const block=bank.match(new RegExp(`${id}:\\[(.*?)\\],\\n(?:G|})`,'s'))
+ const block=bank.match(new RegExp(`^${id}:\\[([\\s\\S]*?)\\],?\\r?\\n(?=G\\d|})`,'m'))
  assert(block,`Missing bank for ${id}`)
  const prompts=(block[1].match(/c\('/g)||[]).length
  assert(prompts>=8,`${id} needs at least 8 prompt structures; found ${prompts}`)

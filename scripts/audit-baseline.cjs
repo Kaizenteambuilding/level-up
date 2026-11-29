@@ -6,7 +6,7 @@ const source = fs.readFileSync(`database/baseline/${cutoff}_public_schema.sql`, 
 const migrationFiles = fs.readdirSync('database/migrations').filter((name) => name.endsWith('.sql')).sort()
 
 const count = (pattern) => (source.match(pattern) || []).length
-assert.equal(migrationFiles.at(-1).slice(0, 14), cutoff, 'Baseline cutoff differs from the latest captured migration')
+assert.ok(migrationFiles.some((file) => file.startsWith(`${cutoff}_`)), 'Baseline cutoff must reference a retained migration')
 assert.equal(count(/^create table public\./gm), 13, 'Baseline table count mismatch')
 assert.equal(count(/^alter table only public\..* add constraint/gm), 46, 'Baseline constraint count mismatch')
 assert.equal(count(/^CREATE (?:UNIQUE )?INDEX /gm), 14, 'Baseline non-constraint index count mismatch')

@@ -24,6 +24,7 @@ jobs:
           node scripts/verify-production-health.cjs "$response" "$GITHUB_SHA"
 
       - name: Smoke public and core entry routes
+        if: ${{ !cancelled() }}
         run: |
           check_page() {
             path="$1"
@@ -38,12 +39,13 @@ jobs:
 
           check_page "/" "Aprende, explora y sube de nivel."
           check_page "/login" "Comprobando sesión…"
-          check_page "/parent/setup" "Comprobando sesión…"
-          check_page "/player" "Comprobando sesión…"
+          check_page "/parent/setup" "Cargando familia…"
+          check_page "/player" "Cargando partida…"
           check_page "/mission" "Comprobando acceso..."
           check_page "/parent" "Cargando progreso real…"
 
       - name: Smoke all production district routes
+        if: ${{ !cancelled() }}
         run: |
           check_district() {
             path="$1"
@@ -77,6 +79,7 @@ jobs:
           check_district "/zone/geography/history" "history_ancient"
 
       - name: Verify baseline security headers
+        if: ${{ !cancelled() }}
         run: |
           headers="$(mktemp)"
           curl --fail --silent --show-error --retry 2 --retry-delay 3 --max-time 20 --dump-header "$headers" --output /dev/null "$BASE_URL/"
