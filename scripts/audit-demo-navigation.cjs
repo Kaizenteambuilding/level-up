@@ -8,7 +8,6 @@ for (const route of ['/world', '/mission/briefing', '/base', '/shop']) {
 
 const screens = {
   'components/DemoWorld.tsx': 'active="world"',
-  'components/MathCity.tsx': 'active="world"',
   'components/MissionBriefing.tsx': 'active="mission"',
   'components/DemoBase.tsx': 'active="base"',
   'components/DemoShop.tsx': 'active="shop"',
@@ -20,5 +19,8 @@ for (const [path, marker] of Object.entries(screens)) {
   assert.ok(source.includes(marker), `${path} has incorrect active navigation`)
   assert.equal((source.match(/className="game-dock"/g) ?? []).length, 0, `${path} duplicates the dock markup`)
 }
+
+const mathCity = fs.readFileSync('app/math-city/page.tsx', 'utf8')
+assert.ok(mathCity.includes("permanentRedirect('/zone/math')"), 'Legacy Math City must redirect to the math zone')
 
 console.log('Demo navigation audit passed.')

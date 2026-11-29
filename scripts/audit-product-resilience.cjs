@@ -5,7 +5,7 @@ const shell = fs.readFileSync('components/DemoGameShell.tsx', 'utf8')
 const mission = fs.readFileSync('components/CurriculumDailySession.tsx', 'utf8')
 const consumers = [
   'MissionBriefing.tsx', 'GameOnboarding.tsx', 'DemoShop.tsx', 'DemoAchievements.tsx',
-  'DemoBase.tsx', 'ZonePreview.tsx', 'MathCity.tsx', 'DemoWorld.tsx',
+  'DemoBase.tsx', 'ZonePreview.tsx', 'DemoWorld.tsx',
 ]
 
 assert.ok(shell.includes('export function DemoGameError'), 'Shared game error recovery is missing')
@@ -22,4 +22,4 @@ for (const filename of consumers) {
 assert.ok(mission.includes('window.location.reload()'), 'Mission load failure cannot retry')
 assert.ok(mission.includes('Tu progreso ya guardado sigue a salvo.'), 'Mission recovery does not protect user confidence')
 
-console.log('Product resilience audit passed (8 game routes and mission recovery).')
+console.log(`Product resilience audit passed (${consumers.length} game screens and mission recovery).`)

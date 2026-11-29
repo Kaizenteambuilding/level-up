@@ -20,9 +20,9 @@ assert.deepEqual(Array.from(safe.owned), ['robot'])
 assert.equal(safe.equipped.companion, 'robot')
 assert.equal(safe.equipped.head, undefined)
 
-const fundedState = { ...INITIAL_DEMO_STATE, coins: 450 }
+const fundedState = { ...INITIAL_DEMO_STATE, coins: 4000 }
 const bought = buyDemoItem(fundedState, 'robot')
-assert.equal(bought.coins, 290)
+assert.equal(bought.coins, 1600)
 assert.ok(bought.owned.includes('robot'))
 assert.equal(bought.equipped.companion, 'robot')
 assert.equal(buyDemoItem(bought, 'robot'), bought)
@@ -77,7 +77,7 @@ assert.equal(normalizeDemoState({ coins: 1, soundEnabled: 'yes' }).soundEnabled,
 assert.equal(demoGuideStep(INITIAL_DEMO_STATE).id, 'first-mission')
 assert.equal(demoGuideStep(missionAward.state).id, 'reach-level-2')
 assert.equal(demoGuideStep(missionAward.state, 2).id, 'first-item')
-const equippedState = ['headphones', 'robot', 'sparkles'].reduce((state, itemId) => buyDemoItem(state, itemId), { ...missionAward.state, coins: 1000 })
+const equippedState = ['headphones', 'robot', 'sparkles'].reduce((state, itemId) => buyDemoItem(state, itemId), { ...missionAward.state, coins: 4000 })
 assert.equal(demoGuideStep(equippedState, 2).id, 'themes')
 
 console.log('Demo game economy audit passed.')
