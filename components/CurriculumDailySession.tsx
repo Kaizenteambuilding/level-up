@@ -70,7 +70,7 @@ export default function CurriculumDailySession() {
   const [focusUnitIds, setFocusUnitIds] = useState<string[]>([])
   const [reviewUnitIds, setReviewUnitIds] = useState<string[]>([])
   const [question, setQuestion] = useState<GeneratedQuestion | null>(null)
-  const [seed, setSeed] = useState(() => Date.now())
+  const [seed, setSeed] = useState(() => Date.now() >>> 0)
   const [index, setIndex] = useState(0)
   const [answered, setAnswered] = useState(false)
   const [selectedOptionIndex, setSelectedOptionIndex] = useState<number | null>(null)
