@@ -26,7 +26,7 @@ for(const path of semanticPaths){const source=fs.readFileSync(path,'utf8');if(!s
 const maps=fs.readFileSync('components/GeographyMapsSession.tsx','utf8')
 if(!maps.includes('recentMapSignatures'))failures.push('GeographyMapsSession: semantic history missing')
 if(!maps.includes('mapSignature(next.prompt)'))failures.push('GeographyMapsSession: semantic repeat guard missing')
-if(!maps.includes("normalize('NFD')"))failures.push('GeographyMapsSession: semantic signature not accent-folded')
+if(!maps.includes('return semanticQuestionSignature(value)'))failures.push('GeographyMapsSession: semantic guard must use the tested shared signature')
 const reading=fs.readFileSync('components/SpanishReadingSession.tsx','utf8')
 if(!reading.includes('recentReadingSignatures')||!reading.includes('readingSignature(nextQuestion.prompt)'))failures.push('SpanishReadingSession: semantic passage guard missing')
 const science=fs.readFileSync('components/ScienceInvestigationSession.tsx','utf8')
